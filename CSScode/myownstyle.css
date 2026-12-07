@@ -1,0 +1,20 @@
+ol{
+
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: x-large;
+}
+li{
+    font-size: x-large;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.normalfont{
+    font-size: xx-large;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: rgb(88, 39, 39);
+}
+.centertext{
+    text-align: center;
+}
+.background{
+    background-color: rgb(214, 227, 231);
+}

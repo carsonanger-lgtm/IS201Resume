@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click Game (AI)</title>
+<link rel="stylesheet" href="../CSScode/myownstyle.css">
+<style>
+  body {
+    background-color: #e8f4ff;
+    color: #102a43;
+    font-family: Verdana, sans-serif;
+    text-align: center;
+  }
+  button {
+    background-color: #c92a2a;
+    color: white;
+    font-size: 1.5rem;
+    padding: 20px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; }
+</style>
+</head>
+<body>
+  <div class="normalfont"><p class="centertext"><a href="../CSScode/index.html">Resume</a>|<a href="../CSScode/contact-info.html">Contact-Info</a></p></div>
+  <h1>Click Game</h1>
+  <p>How many times can you click in 10 seconds?</p>
+  <p>Score: <span id="score">0</span> | Time: <span id="time">10</span></p>
+  <button id="button">Click me!</button>
+
+<script>
+  const button = document.getElementById("button");
+  const scoreText = document.getElementById("score");
+  const timeText = document.getElementById("time");
+  let score = 0;
+  let time = 10;
+  let timer = null;
+
+  button.addEventListener("click", function () {
+    // The first click of a round starts the timer
+    if (timer === null) {
+      score = 0;
+      time = 10;
+      timeText.textContent = time;
+      button.textContent = "Click me!";
+      timer = setInterval(countDown, 1000);
+    }
+    score++;
+    scoreText.textContent = score;
+  });
+
+  function countDown() {
+    time--;
+    timeText.textContent = time;
+    if (time === 0) {
+      clearInterval(timer);
+      timer = null;
+      button.textContent = "Play again";
+      // Short pause so a last fast click doesn't restart the game
+      button.disabled = true;
+      setTimeout(function () { button.disabled = false; }, 1000);
+    }
+  }
+</script>
+</body>
+</html>
